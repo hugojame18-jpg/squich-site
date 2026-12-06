@@ -1,0 +1,54 @@
+/* ==========================================================
+   THÈME NOËL — activé par js/noel.js (class "noel" sur <html>)
+   Pour le retirer : supprimer les 2 lignes noel.css / noel.js
+   dans index.html et shipping.html.
+   ========================================================== */
+:root.noel {
+  --bg: #FFFBF5;
+  --blush: #FBE3E3;
+  --sand: #F6EEDF;
+  --line: #EFDCC8;
+  --accent: #C8102E;
+  --accent-ink: #9E0B24;
+  --plum: #0F3D2A;
+  --plum-2: #165B33;
+  --gold: #F2C14E;
+  --sm-yellow: #F5D27A;
+  --sm-red: #C8102E;
+  --sapin: #165B33;
+  --sapin-2: #0F3D2A;
+}
+.noel .announce { background: linear-gradient(90deg, #9E0B24, #C8102E 50%, #9E0B24); }
+.noel .sm-hero { background: radial-gradient(600px 400px at 85% 20%, rgba(255,255,255,.7), transparent 70%), linear-gradient(160deg, #FFF3D6, #F5D27A); }
+.noel .footer { background: var(--plum); }
+.noel .logo { position: relative; }
+.noel .header .logo::before {
+  content: ''; position: absolute; left: -6px; top: -15px; width: 30px; height: 26px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 52'><path d='M6 38C10 14 26 4 46 10c-8 2-14 8-16 18z' fill='%23C8102E'/><path d='M2 36c12 6 40 6 54-2l2 8c-14 8-42 8-56 0z' fill='%23fff'/><circle cx='50' cy='10' r='7' fill='%23fff'/></svg>") center/contain no-repeat;
+  transform: rotate(-16deg); pointer-events: none;
+}
+/* guirlande sous le header */
+.noel .header { border-bottom: 0; }
+.noel .header::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 3px, #C8102E 0 3.5px, transparent 4px),
+    radial-gradient(circle at 30px 3px, #F2C14E 0 3.5px, transparent 4px),
+    radial-gradient(circle at 50px 3px, #2E9E5B 0 3.5px, transparent 4px),
+    radial-gradient(circle at 70px 3px, #fff 0 3.5px, transparent 4px);
+  background-size: 80px 10px; background-repeat: repeat-x;
+  animation: noel-blink 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 3px rgba(242,193,78,.7));
+}
+@keyframes noel-blink { from { opacity: .65; } to { opacity: 1; } }
+/* neige */
+#noel-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+/* bouton son/neige */
+.noel-toggle {
+  position: fixed; left: 14px; bottom: 14px; z-index: 60; width: 42px; height: 42px; border-radius: 50%;
+  background: #fff; border: 1.5px solid var(--line); box-shadow: 0 6px 18px -6px rgba(0,0,0,.25);
+  font-size: 20px; line-height: 1; display: grid; place-items: center; transition: transform .2s;
+}
+.noel-toggle:hover { transform: scale(1.08); }
+.noel-toggle[aria-pressed="false"] { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .noel .header::after { animation: none; } }
