@@ -52,3 +52,76 @@
 .noel-toggle:hover { transform: scale(1.08); }
 .noel-toggle[aria-pressed="false"] { opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .noel .header::after { animation: none; } }
+
+/* ================= DÉCORATIONS ================= */
+.noel-hang, .noel-forest, .noel-xtree, .noel-gifts, .noel-drift-wrap, .noel-footscene { pointer-events: none; }
+
+/* boules suspendues */
+.noel-hang { position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: 0; z-index: 3; }
+.noel-hang .hang { position: absolute; top: 0; transform-origin: 50% 0; animation: noel-swing 3.6s ease-in-out infinite alternate; }
+.noel-bauble { display: block; filter: drop-shadow(0 3px 3px rgba(0,0,0,.18)); }
+@keyframes noel-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+/* hero : forêt enneigée */
+.noel .sm-hero { position: relative; overflow: hidden; }
+.noel .sm-hero-inner { position: relative; z-index: 2; }
+.noel-forest { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; z-index: 1; overflow: hidden; }
+.noel-forest .p { position: absolute; bottom: 14px; width: 62px; transform: scale(var(--s)); transform-origin: 50% 100%; opacity: .95; }
+.noel-forest .p svg { display: block; width: 100%; }
+.noel-forest i { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #fff; border-radius: 60% 60% 0 0 / 100% 100% 0 0; box-shadow: 0 -4px 10px rgba(255,255,255,.7); }
+
+/* section Avent : gros sapins */
+.noel .xmas { position: relative; }
+.noel .xmas-inner { position: relative; z-index: 2; }
+.noel-xtree { position: absolute; bottom: -4px; z-index: 1; width: clamp(110px, 15vw, 210px); filter: drop-shadow(0 8px 14px rgba(0,0,0,.3)); }
+.noel-xtree svg { display: block; width: 100%; }
+.noel-xtree-l { left: 1.5%; } .noel-xtree-r { right: 1.5%; }
+.noel-gifts { position: absolute; left: 50%; bottom: 6px; z-index: 1; display: flex; align-items: flex-end; gap: 8px; transform: translateX(-50%); }
+.noel-gift { display: block; }
+
+/* tree : étoile + guirlande qui scintille */
+.noel-tree { display: block; width: 100%; }
+.noel-tree .star { animation: noel-star 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 4px #F2C14E); }
+.noel-tree .tw { animation: noel-tw 1.8s ease-in-out infinite alternate; }
+@keyframes noel-star { from { transform: scale(.9) rotate(-6deg); } to { transform: scale(1.15) rotate(6deg); } }
+@keyframes noel-tw { from { opacity: .55; } to { opacity: 1; } }
+
+/* pied de page */
+.noel .footer { position: relative; padding-bottom: 150px; }
+.noel-drift-wrap { position: absolute; left: 0; right: 0; top: -30px; height: 32px; z-index: 2; }
+.noel-drift { display: block; width: 100%; height: 100%; }
+.noel-footscene { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; display: flex; align-items: flex-end; justify-content: space-evenly; padding: 0 2%; overflow: hidden; border-bottom: 14px solid #fff; }
+.noel-footscene .noel-tree { width: clamp(60px, 8vw, 100px); flex: none; }
+.noel-footscene .noel-gift { flex: none; max-width: 15vw; }
+.noel .footer-bottom { position: relative; z-index: 3; }
+
+/* titres de section : étoile + flocon */
+.noel .section h2::before, .noel .section h2::after {
+  content: ''; display: inline-block; width: .55em; height: .55em; margin: 0 .35em; vertical-align: .08em;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1l2.6 7.4L22 9l-6 4.6 2.2 7.6L12 16.8 5.8 21.2 8 13.6 2 9l7.4-.6z' fill='%23F2C14E'/></svg>") center/contain no-repeat;
+  animation: noel-tw 1.8s ease-in-out infinite alternate;
+}
+.noel .section h2::after { animation-delay: .9s; }
+
+/* cartes produit : ruban cadeau en coin */
+.noel .card-media::after {
+  content: ''; position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'><path d='M46 14 14 46h14L46 28zM46 0 0 46h6L46 6z' fill='%23C8102E' opacity='.0'/><path d='M46 22 22 46h12L46 34z' fill='%23C8102E'/><path d='M46 34 34 46h6l6-6z' fill='%23F2C14E'/></svg>") bottom right/contain no-repeat;
+}
+
+@media (max-width: 900px) {
+  .noel-xtree { width: 90px; opacity: .85; }
+  .noel-gifts { display: none; }
+  .noel-hang .hang:nth-child(n+5) { display: none; }
+  .noel-forest { height: 100px; }
+  .noel-forest .p:nth-child(2n) { display: none; }
+  .noel-footscene .noel-tree:nth-of-type(n+3) { display: none; }
+  .noel .footer { padding-bottom: 140px; }
+}
+@media (max-width: 560px) {
+  .noel-hang .hang:nth-child(n+4) { display: none; }
+  .noel-xtree { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel-hang .hang, .noel-tree .star, .noel-tree .tw, .noel .section h2::before, .noel .section h2::after { animation: none; }
+}
